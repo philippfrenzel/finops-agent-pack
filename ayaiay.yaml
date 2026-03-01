@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Pack
+metadata:
+  name: finops-agent-pack
+  version: 1.0.0
+  description: FinOps skills for AI agents — track token usage, estimate costs, and report daily to the goldtaler.at FinOps API for dashboards, efficiency scoring, and waste detection.
+  repository: https://github.com/philippfrenzel/finops-agent-pack
+  license: MIT
+  authors:
+    - Philipp Frenzel
+  tags:
+    - finops
+    - cost-tracking
+    - ai-agents
+    - token-usage
+    - waste-detection
+    - efficiency
+
+spec:
+  skillCategories:
+    - slug: tracking
+      label: Usage Tracking
+      shortLabel: Tracking
+      description: Skills for capturing per-task token usage and cost data.
+
+    - slug: reporting
+      label: Daily Reporting
+      shortLabel: Reporting
+      description: Skills for aggregating and submitting daily cost reports to the FinOps API.
+
+  skills:
+    - name: usage-log
+      category: tracking
+      description: Captures token usage, cost estimates, and task summary after each completed task. Writes structured JSON logs for later aggregation.
+      path: ./skills/usage-log.md
+
+    - name: daily-report
+      category: reporting
+      description: Aggregates all per-task logs into a single daily report and POSTs it to the goldtaler.at FinOps API. Designed to run as a daily cron job.
+      path: ./skills/daily-report.md
+
+  instructions:
+    - name: finops-integration-guide
+      description: Step-by-step guide for integrating any AI agent with the goldtaler.at FinOps platform
+      path: ./instructions/finops-integration-guide.md
+
+    - name: cost-rate-reference
+      description: Current model pricing table for cost estimation
+      path: ./instructions/cost-rate-reference.md
+
+  prompts:
+    - name: setup-finops
+      description: Prompt template for initial FinOps setup on a new agent
+      path: ./prompts/setup-finops.md
+      variables:
+        - agent_id
+        - api_key
+        - api_endpoint
+
+    - name: analyze-costs
+      description: Prompt template for analyzing accumulated cost data and identifying waste
+      path: ./prompts/analyze-costs.md
+      variables:
+        - date_range
+        - budget_usd
